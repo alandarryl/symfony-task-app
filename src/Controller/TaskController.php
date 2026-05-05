@@ -19,7 +19,8 @@ final class TaskController extends AbstractController
     {
         return $this->render('task/index.html.twig', [
             'bodyId' => $bodyId,
-            'tasks' => $taskService->getAllSorted(),
+            // On ne récupère que les tâches de l'utilisateur actuel
+            'tasks' => $taskService->getByUser($this->getUser()), 
             'defaultImg' => $this->getParameter('cover_img_dir') . '/' . $this->getParameter('cover_default_img'),
         ]);
     }
@@ -40,6 +41,7 @@ final class TaskController extends AbstractController
         {
             $task = $form->getData();
 
+            $task->setUser($this->getUser());
             // recuperer le fichier image si uploadé
             $photoFile = $form->get("cover")->getData();
 
@@ -82,7 +84,7 @@ final class TaskController extends AbstractController
     {
         $task = $taskService->getTaskById($id);
 
-        if(!$task) {
+        if(!$task || $task->getUser() !== $this->getUser()) {
             $this->addFlash('error', 'Tâche non trouvée');
             return $this->redirectToRoute("app_home");
         }
@@ -156,10 +158,21 @@ final class TaskController extends AbstractController
 
     public function delete(int $id, TaskService $taskService): RedirectResponse
     {
+        // 1. On récupère la tâche via le service
+        $task = $taskService->getTaskById($id);
+
+        // 2. ON AJOUTE LA VÉRIFICATION ICI
+        // On vérifie si la tâche existe ET si elle appartient bien à l'utilisateur connecté
+        if (!$task || $task->getUser() !== $this->getUser()) {
+            $this->addFlash('error', 'Vous n\'avez pas le droit de supprimer cette tâche.');
+            return $this->redirectToRoute('app_home');
+        }
+
+        // 3. Si tout est OK, on demande au service de supprimer
         $supressOk = $taskService->deleteOne($id);
 
-        if($supressOk) {
-            $this->addFlash('success', 'Tâche supprimée avec succès!');
+        if ($supressOk) {
+            $this->addFlash('success', 'Tâche supprimée avec succès !');
         } else {
             $this->addFlash('warning', 'Une erreur s\'est produite...');
         }

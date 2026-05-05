@@ -23,6 +23,21 @@ class TaskService
         return $this->doctrine->getManager()->getRepository(Task::class)->findBy([],['duedate' => 'ASC']);
     }
 
+    // src/Service/TaskService.php
+
+/**
+ * Récupère uniquement les tâches de l'utilisateur connecté
+ */
+        /**
+ * Récupère uniquement les tâches de l'utilisateur connecté
+ */
+    public function getByUser($user): array
+    {
+        // On utilise $this->doctrine car c'est le nom défini dans ton constructeur
+        return $this->doctrine
+            ->getRepository(Task::class)
+            ->findBy(['user' => $user], ['duedate' => 'ASC']);
+    }
     public function getTaskById(int $id) {
         return $this->doctrine->getManager()->getRepository(Task::class)->find($id);
     }
