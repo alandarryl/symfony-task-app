@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap');
+/*variables couleurs racines */
+:root {
+    --texte-principal: #121212;
+    --texte-secondaire: #c1c1c1;
+    --texte-menu: #fff;
+    --lien-principal: #000;
+    --lien-secondaire: #1a1c23;
+    --body-background: #efefef;
+    --light-gray-bkg: #f1f1f1;
+    --main-bkg: #fff;
+    --button-color: #ffb85f;
+    --content-width: 1400px;
+    --border-mockup: 0;
+}
+/*
+    styles css préalables globaux. Nous utilisons le selecteur universel *
+    afin d'appliquer ces styles à absolument TOUS les éléments du document HTML
+*/
+* {
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    outline: none;
+}
+/*
+    styles d'initialisation sur les éléments html et body
+    .On annule les marges interieures et exterieures
+    .on force la hauteur de ces élements à 100% et au minimum à la
+    hauteur de la zone visible sur l'écran (le viewport)
+    .on force un style de scroll progressif sur tous les
+    navigateurs sauf ceux de microsoft qui n'implémentent pas cette commande.
+*/
+html, body {
+    height: 100%;
+    min-height: 100vh;
+    scroll-behavior: smooth;
+}
+/*
+    reglage du body - styles par defaut:
+    . type de police
+    . taille de police
+    . couleur arriere plan
+    . couleur du texte
+*/
+body {
+    font-family: Lato, sans-serif;
+    font-size: 100%;
+    background: var(--body-background);
+    color: var(--texte-principal);
+}
+
+main {
+    min-height: 90vh;
+}
+
+/*
+    styles du conteneur principal site
+    . Pas de marges
+    . marge top et bottom à 0, left et right à 100px
+    . Tout dépassement des limites de l'élément sera caché.
+*/
+#app-container {
+    min-height: 100%;
+    overflow-x: hidden;
+}
+/*
+    Classe clearfix, permet de retablir l'afficache normal une fois
+    hors du conteneur qui possède des enfants flottés
+*/
+.clearfix::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+/*
+    classe permettant d'empeche un élément d'être sélectionné
+*/
+.noselect {
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Old versions of Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently
+                supported by Chrome, Edge, Opera and Firefox */
+}
+/*
+    conteneur structurel
+    etablissant la zone de contenu
+*/
+.container-struct {
+    width: var(--content-width);
+    max-width: 100%;
+    border: var(--border-mockup);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+/*
+    conteneur en ligne pleine largeur 100%
+*/
+.container-row {
+    width: 100%;
+    border: var(--border-mockup);
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+/*
+    conteneur colonne pleine largeur 100%
+*/
+.container-col {
+    width: 100%;
+    border: var(--border-mockup);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+/*
+    classes utilitaires
+*/
+.w-100 {
+    width: 100%;
+}
+.w-50 {
+    width: 50%;
+}
+.w-33 {
+    width: 33.33333336%;
+}
+.w-25 {
+    width: 25%;
+}
+.h-100 {
+    height: 100%;
+}
+.h-100vh {
+    min-height: 100vh;
+}
+
+.structural-col {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.structural-row-center-start {
+width: 100%;
+display: flex;
+flex-direction: row;
+justify-content: flex-start;
+align-items: center;
+}
+.structural-row-center-center {
+width: 100%;
+display: flex;
+flex-direction: row;
+justify-content: center;
+align-items: center;
+}
+.structural-row-center-end {
+width: 100%;
+display: flex;
+flex-direction: row;
+justify-content: flex-end;
+align-items: center;
+}
+.cursor-pointer {
+cursor: pointer;
+}

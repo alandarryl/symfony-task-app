@@ -9,3 +9,47 @@
 
 controllers:
     resource: routing.controllers
+
+app_home:
+    path: /
+    controller: App\Controller\TaskController::index
+    methods: ['GET']
+    defaults:
+        bodyId: task-list
+
+app_task_create:
+    path: /task/create
+    controller: App\Controller\TaskController::create
+    methods: ['GET', 'POST']
+    defaults:
+        bodyId: task-create
+
+app_task_update:
+    path: /task/update/{id}
+    controller: App\Controller\TaskController::update
+    methods: ['GET', 'POST']
+    requirements:
+      id: \d+
+    defaults:
+        bodyId: task-update
+
+app_task_delete:
+    path: /task/delete/{id}
+    controller: App\Controller\TaskController::delete
+    methods: ['GET']
+    requirements:
+      id: \d+
+
+app_contact:
+    path: /contact
+    controller: App\Controller\CmsController::contact
+    methods: ['GET', 'POST']
+    defaults:
+        bodyId: contact
+
+app_apropos:
+    path: /apropos
+    controller: App\Controller\CmsController::apropos
+    methods: ['GET']
+    defaults:
+        bodyId: apropos

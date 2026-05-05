@@ -1,3 +1,6 @@
-body {
-    background-color: skyblue;
-}
+@import url(./components/global.css);
+@import url(./components/flashes.css);
+@import url(./components/task-form.css);
+@import url(./components/header.css);
+@import url(./components/task-list.css);
+

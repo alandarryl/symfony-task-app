@@ -1,0 +1,12 @@
+#taskList{
+    list-style: none;
+    padding: 0;
+    width: calc(100% + 72px);
+    margin-left: -90px;
+}
+
+#taskList li {
+    display: inline-block;
+    color: white;
+    margin: 0 0 30px 90px;
+}
