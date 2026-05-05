@@ -44,6 +44,7 @@ security:
     access_control:
         - { path: ^/login, roles: PUBLIC_ACCESS }
         - { path: ^/register, roles: PUBLIC_ACCESS }
+        - { path: ^/contact, roles: PUBLIC_ACCESS }
 
         # TOUT le reste de l'application (le chemin ^/) nécessite d'être connecté
         - { path: ^/, roles: ROLE_USER }
